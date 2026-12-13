@@ -41,6 +41,49 @@ button.hot{background:#ff7a1a;border-color:#ff7a1a;color:#14161b}
 button.hot:hover{background:#ff8f3d}
 button:focus-visible,input:focus-visible{outline:2px solid #7ec3ff;outline-offset:2px}
 @media(max-width:600px){.mode small{display:none}input[type=range]{width:96px}}
+.scrim{position:fixed;inset:0;background:rgba(5,8,14,.45);z-index:19}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);z-index:20;overflow-y:auto;overscroll-behavior:contain;color:#fff;font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;background-color:#1747b8;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:40px 40px;box-shadow:-24px 0 60px rgba(0,0,0,.45);animation:pin .3s ease-out}
+@keyframes pin{from{transform:translateX(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+.ph{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px 18px;background:#113a9a;border-bottom:1px solid rgba(255,255,255,.3)}
+.ptabs{display:flex;gap:4px;flex:1;overflow-x:auto}
+.ptabs a{color:#cfe0ff;text-decoration:none;padding:10px 12px;font-weight:600;border-radius:8px;white-space:nowrap}
+.ptabs a:hover{background:rgba(255,255,255,.12)}
+.ptabs a.on{background:#fff;color:#1747b8}
+.x{width:44px;height:44px;flex:none;font-size:22px;padding:0;background:transparent;border:1px solid rgba(255,255,255,.45)}
+.pb{padding:24px max(22px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) 22px}
+.pb h2{font:700 40px/1.02 "Chakra Petch","Arial Narrow",sans-serif;letter-spacing:-.02em;margin:4px 0 10px}
+.pb h3{font:700 22px/1.15 "Chakra Petch","Arial Narrow",sans-serif;color:#ff9a45;margin:28px 0 10px}
+.pb p{margin:0 0 10px;color:#e8efff}
+.pb .lead{font-size:18px;color:#fff}
+.pb ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.pb ol li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-top:1px solid rgba(255,255,255,.25)}
+.pb ol li::before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;border:2px solid #ff9a45;color:#ff9a45;font:700 15px/26px "Chakra Petch",sans-serif;text-align:center}
+.pb ol li.now::before{background:#ff9a45;color:#113a9a}
+.pb li b{display:block;color:#fff}
+.tl{display:grid;grid-template-columns:auto 1fr;gap:0 16px}
+.tl dt{font:700 18px/1.3 "Chakra Petch",sans-serif;color:#ff9a45;padding:10px 0;border-top:1px solid rgba(255,255,255,.25);white-space:nowrap}
+.tl dd{margin:0;padding:10px 0;border-top:1px solid rgba(255,255,255,.25);color:#e8efff}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.3)}
+.kv div{background:#163fa6;padding:12px}
+.kv b{display:block;font:700 28px/1.05 "Chakra Petch",sans-serif}
+.kv span{font-size:14px;color:#cfe0ff}
+.bars{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin-bottom:6px}
+.bars .t{font-size:15px;color:#e8efff}
+.bars .v{font:600 15px "JetBrains Mono",monospace;white-space:nowrap;text-align:right}
+.bars i{display:block;height:12px;background:#ff9a45}
+.bars i.in{background:#7ef0b4}
+.bars .sum{font-weight:600;color:#fff}
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.25)}
+.roster div{background:#163fa6;padding:12px}
+.roster b{display:block;font:700 20px/1.2 "Chakra Petch",sans-serif}
+.roster span{font-size:14px;color:#cfe0ff}
+.roster .m{background:#0f2f86}
+.ig{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 18px;margin:8px 0 6px;background:#ff7a1a;color:#10204d;font:700 20px "Chakra Petch",sans-serif;text-decoration:none;border-radius:12px}
+.ig:hover{background:#ff9140}
+.ig:focus-visible,.ptabs a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.note{font-size:14px;color:#cfe0ff}
+@media(max-width:420px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.roster{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style id="sitecss">
 #site{--d:"Chakra Petch","Bahnschrift","DIN Alternate","Arial Narrow",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;position:relative;width:1000px;height:1250px;overflow:hidden;box-sizing:border-box;padding:56px 64px;color:#fff;font:22px/1.4 "IBM Plex Sans",system-ui,sans-serif;background-color:#1747b8;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px;background-position:-1px -1px}
@@ -50,6 +93,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #7ec3ff;outline-offse
 #site .nav{position:relative;display:flex;align-items:center;gap:14px;height:72px;border-bottom:1px solid rgba(255,255,255,.4)}
 #site .brand{font:700 38px/1 var(--d);letter-spacing:-.01em}
 #site nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:21px}
+#site a{color:inherit;text-decoration:none}
 #site .cta{background:#ff7a1a;color:#0e1d4a;padding:7px 18px;font-weight:600}
 #site .hero{position:relative;display:flex;gap:20px;height:440px;padding-top:24px}
 #site .hl{flex:1}
@@ -100,7 +144,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #7ec3ff;outline-offse
   <header class="nav">
     <svg width="62" height="62" viewBox="-40 -40 80 80" aria-hidden="true"><path id="logoGear" fill="#ff7a1a" fill-rule="evenodd"/><path fill="#fff" d="M0 -16 C4 -16 5 -12 3 -9 L4 -3 L24 -8 L20 -1 L6 4 L5 12 L0 18 L-5 12 L-6 4 L-20 -1 L-24 -8 L-4 -3 L-3 -9 C-5 -12 -4 -16 0 -16 Z"/><path fill="#ff7a1a" d="M2 -14 L6 -12 L2 -11 Z"/></svg>
     <b class="brand">FalconX</b>
-    <nav><span>Robot</span><span>Season</span><span>Team</span><span class="cta">Follow us</span></nav>
+    <nav><a href="#robot" data-go="robot">Robot</a><a href="#season" data-go="season">Season</a><a href="#team" data-go="team">Team</a><a href="#follow" data-go="follow" class="cta">Follow us</a></nav>
   </header>
   <section class="hero">
     <div class="hl">
@@ -108,7 +152,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #7ec3ff;outline-offse
       <h1>FalconX</h1>
       <p class="num">#26019</p>
       <p class="lede">11 students and two mentors who build a robot for each FIRST game and inspire kids to innovate, build and understand STEM.</p>
-      <div class="btns"><span class="b1">Meet the team</span><span class="b2">@falconx_reno</span></div>
+      <div class="btns"><a href="#team" data-go="team" class="b1">Meet the team</a><a href="#follow" data-go="follow" class="b2">@falconx_reno</a></div>
     </div>
     <svg class="robot" viewBox="0 0 360 410" aria-label="Line drawing of the FalconX launcher robot firing a ball along a projectile arc">
       <g stroke="#fff" stroke-width="2" fill="none">
@@ -148,7 +192,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #7ec3ff;outline-offse
     </div>
   </section>
   <footer>
-    <div class="contact">Follow and support the team<b>@falconx_reno</b><small>Coral Academy of Science, Reno NV, (775) 829-4601</small><small>Mentors Ismail Kullap and Akdogan Burak. Meetings every Saturday.</small></div>
+    <div class="contact">Follow and support the team<a href="#follow" data-go="follow"><b>@falconx_reno</b></a><small>Coral Academy of Science, Reno NV, (775) 829-4601</small><small>Mentors Ismail Kullap and Akdogan Burak. Meetings every Saturday.</small></div>
     <table>
       <tr><td class="l">Team</td><td>FalconX</td><td class="l">No.</td><td class="o">26019</td></tr>
       <tr><td class="l">Season</td><td>2026-27</td><td class="l">Wind</td><td id="tbWind">0.0 m/s</td></tr>
@@ -156,6 +200,70 @@ button:focus-visible,input:focus-visible{outline:2px solid #7ec3ff;outline-offse
   </footer>
 </div>
 </canvas>
+
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-label="FalconX details" hidden>
+  <header class="ph">
+    <nav class="ptabs"><a href="#robot" data-tab="robot">Robot</a><a href="#season" data-tab="season">Season</a><a href="#team" data-tab="team">Team</a><a href="#follow" data-tab="follow">Follow</a></nav>
+    <button class="x" id="pClose" type="button" aria-label="Close">✕</button>
+  </header>
+  <section class="pb" data-sec="robot">
+    <h2>The launcher</h2>
+    <p class="lead">This season's challenge: launch “pollen” and “nectar” into a tilting bucket, and stack or collect them into and from a “flower”.</p>
+    <h3>How we design it</h3>
+    <ol>
+      <li><b>Define the problem</b>Read the game manual and pin down what scores.</li>
+      <li><b>Research</b>Videos and photos sparked our first sketches and the first prototype.</li>
+      <li><b>Brainstorm</b>From kickoff, the whole team generated ideas on the whiteboard.</li>
+      <li><b>Prototype</b>Our first robot took us to League Meet 1, where we finished 5th.</li>
+      <li class="now"><b>Select and finalize</b>In progress: improvements, and maybe a new robot.</li>
+    </ol>
+    <h3>The math behind every shot</h3>
+    <p>The coders turn flywheel speed into launch speed with v = rpm × 2πr ÷ 60, then use projectile motion (launch angle, height, range and time of flight) to aim. Our current system tops out at 6000 rpm, and one worked example came to about 4.96 m/s.</p>
+  </section>
+  <section class="pb" data-sec="season" hidden>
+    <h2>Season 2026-27</h2>
+    <dl class="tl">
+      <dt>August</dt><dd>New game. Builders sketched, coders practised, CAD started 3D design, media went after sponsors, and we trained new recruits.</dd>
+      <dt>September</dt><dd>Made a video and applied for the 2026 Dolan Class Project, securing about $5,000.</dd>
+      <dt>October</dt><dd>Built and tested prototypes, then competed on October 31 at League Meet 1.</dd>
+    </dl>
+    <h3>League Meet 1</h3>
+    <div class="kv">
+      <div><b>5th</b><span>rank</span></div>
+      <div><b>3-3-0</b><span>win, loss, tie</span></div>
+      <div><b>33.10</b><span>avg match points</span></div>
+      <div><b>11.00</b><span>auto points</span></div>
+      <div><b>1.30</b><span>ranking points</span></div>
+      <div><b>6</b><span>matches played</span></div>
+    </div>
+    <p class="note" style="margin-top:8px">League Meets 2 and 3: results to come.</p>
+    <h3>Budget so far</h3>
+    <div id="budget"></div>
+    <p class="note">The Dolan Class Project funding (about $5,000) is listed separately in our portfolio.</p>
+    <p><b>Goals:</b> raise more for better supplies, and for State and, if we make it, the international championship.</p>
+  </section>
+  <section class="pb" data-sec="team" hidden>
+    <h2>The team</h2>
+    <p class="lead">We are Coral Academy of Science's high school team, building a robot for the yearly FIRST game and trying to inspire kids to innovate, build and understand STEM.</p>
+    <p>We meet every Saturday, and on weekdays until 5:00 pm when everyone agrees. Occasionally we stay the whole night to work on the robot.</p>
+    <h3>Students</h3>
+    <div class="roster" id="roster"></div>
+    <h3>Mentors</h3>
+    <div class="roster"><div class="m"><b>Ismail Kullap</b><span>Mentor and coach</span></div><div class="m"><b>Akdogan Burak</b><span>Mentor and coach</span></div></div>
+  </section>
+  <section class="pb" data-sec="follow" hidden>
+    <h2>Follow FalconX</h2>
+    <p class="lead">Reels, build updates and match days.</p>
+    <a class="ig" href="https://www.instagram.com/falconx_reno/" target="_blank" rel="noopener">@falconx_reno on Instagram</a>
+    <div class="kv" style="margin-top:16px"><div><b>217</b><span>followers</span></div><div><b>3,542</b><span>views</span></div><div><b>143</b><span>interactions</span></div></div>
+    <p class="note" style="margin-top:8px">Figures from our 2026-27 portfolio.</p>
+    <h3>Support the team</h3>
+    <p>Our first fundraiser was a Dave's Hot Chicken night on October 1, 2026. We're looking for STEM sponsors to help us reach State.</p>
+    <p>Coral Academy of Science, Reno NV<br>Phone: (775) 829-4601</p>
+  </section>
+</aside>
 
 <div class="bar" id="bar">
   <div class="mode" id="mode"><span class="dot"></span><div><span id="modeT">Starting…</span><small id="modeS"></small></div></div>
@@ -532,17 +640,103 @@ function fromScreen(sx, sy, z) {
   return [((sx / VW - .5) * 2) * TF * asp * w, (-(sy / VH - .5) * 2) * TF * w + camY, z];
 }
 
-/* pointer drag */
+/* links on the cloth: find the UV under the pointer, then the link printed there */
+let hot = [];
+function measureLinks() {
+  const holder = document.createElement('div');
+  holder.style.cssText = 'position:fixed;left:-30000px;top:0;visibility:hidden;pointer-events:none';
+  const cl = site.cloneNode(true);
+  holder.appendChild(cl); document.body.appendChild(holder);
+  const base = cl.getBoundingClientRect();
+  hot = [...cl.querySelectorAll('[data-go]')].map(el => { const r = el.getBoundingClientRect(); return { go: el.dataset.go, x: r.left - base.left - 8, y: r.top - base.top - 8, w: r.width + 16, h: r.height + 16 }; });
+  holder.remove();
+}
+measureLinks();
+document.fonts && document.fonts.ready.then(measureLinks);
+const SC = new Float32Array(N * 3);
+function pickUV(px, py) {
+  for (let k = 0; k < N; k++) { const s = toScreen(k); SC[k * 3] = s[0]; SC[k * 3 + 1] = s[1]; SC[k * 3 + 2] = s[2]; }
+  let best = null, bz = -1e9;
+  for (let f = 0; f < NT; f++) {
+    const a = T[f * 3], b = T[f * 3 + 1], c = T[f * 3 + 2];
+    const ax = SC[a * 3], ay = SC[a * 3 + 1], bx_ = SC[b * 3], by = SC[b * 3 + 1], cx = SC[c * 3], cy = SC[c * 3 + 1];
+    const minx = Math.min(ax, bx_, cx), maxx = Math.max(ax, bx_, cx), miny = Math.min(ay, by, cy), maxy = Math.max(ay, by, cy);
+    if (px < minx || px > maxx || py < miny || py > maxy) continue;
+    const d = (by - cy) * (ax - cx) + (cx - bx_) * (ay - cy);
+    if (Math.abs(d) < 1e-6) continue;
+    const l1 = ((by - cy) * (px - cx) + (cx - bx_) * (py - cy)) / d, l2 = ((cy - ay) * (px - cx) + (ax - cx) * (py - cy)) / d, l3 = 1 - l1 - l2;
+    if (l1 < 0 || l2 < 0 || l3 < 0) continue;
+    const z = l1 * SC[a * 3 + 2] + l2 * SC[b * 3 + 2] + l3 * SC[c * 3 + 2];
+    if (z > bz) { bz = z; best = [l1 * UV[a * 2] + l2 * UV[b * 2] + l3 * UV[c * 2], l1 * UV[a * 2 + 1] + l2 * UV[b * 2 + 1] + l3 * UV[c * 2 + 1]]; }
+  }
+  return best;
+}
+function linkAt(px, py) {
+  const uv = pickUV(px, py); if (!uv) return null;
+  const x = uv[0] * 1000, y = uv[1] * 1250;
+  const h = hot.find(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+  return h ? h.go : null;
+}
+
+/* pointer: click a link, or drag the cloth */
+let down = null;
 cv.addEventListener('pointerdown', e => {
+  const go = linkAt(e.clientX, e.clientY);
+  down = { x: e.clientX, y: e.clientY, go };
+  if (go) return;
   let best = -1, bd = 46 * 46;
   for (let k = NX; k < N; k++) { const s = toScreen(k), d = (s[0] - e.clientX) ** 2 + (s[1] - e.clientY) ** 2; if (d < bd) { bd = d; best = k; } }
   if (best < 0) return;
   grab = best; cv.setPointerCapture(e.pointerId); cv.classList.add('drag');
   const s = toScreen(best); grabT.splice(0, 3, ...fromScreen(e.clientX, e.clientY, s[2]));
 });
-cv.addEventListener('pointermove', e => { if (grab < 0) return; grabT.splice(0, 3, ...fromScreen(e.clientX, e.clientY, grabT[2])); });
+let hoverQ = null;
+cv.addEventListener('pointermove', e => {
+  if (grab >= 0) { grabT.splice(0, 3, ...fromScreen(e.clientX, e.clientY, grabT[2])); return; }
+  if (e.pointerType !== 'mouse') return;
+  if (!hoverQ) requestAnimationFrame(() => { cv.style.cursor = linkAt(hoverQ.x, hoverQ.y) ? 'pointer' : ''; hoverQ = null; });
+  hoverQ = { x: e.clientX, y: e.clientY };
+});
 const release = () => { grab = -1; cv.classList.remove('drag'); };
-cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release);
+cv.addEventListener('pointerup', e => {
+  if (down && down.go && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10) openPanel(down.go);
+  down = null; release();
+});
+cv.addEventListener('pointercancel', () => { down = null; release(); });
+site.addEventListener('click', e => { const a = e.target.closest('[data-go]'); if (a) { e.preventDefault(); openPanel(a.dataset.go); } });
+
+/* panels, routed on #robot, #season, #team, #follow */
+const panel = $('panel'), scrim = $('scrim'), SECS = ['robot', 'season', 'team', 'follow'];
+let lastFocus = null;
+function showPanel(id) {
+  if (!SECS.includes(id)) { panel.hidden = true; scrim.hidden = true; return; }
+  if (panel.hidden) lastFocus = document.activeElement;
+  panel.hidden = false; scrim.hidden = false;
+  panel.querySelectorAll('[data-sec]').forEach(el => el.hidden = el.dataset.sec !== id);
+  panel.querySelectorAll('[data-tab]').forEach(el => { el.classList.toggle('on', el.dataset.tab === id); el.setAttribute('aria-current', el.dataset.tab === id ? 'page' : 'false'); });
+  panel.scrollTop = 0;
+  $('pClose').focus({ preventScroll: true });
+}
+function openPanel(id) { if (location.hash === '#' + id) showPanel(id); else location.hash = id; }
+function closePanel() {
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  showPanel(null);
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+addEventListener('hashchange', () => showPanel(location.hash.slice(1)));
+$('pClose').addEventListener('click', closePanel);
+scrim.addEventListener('click', closePanel);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) closePanel(); });
+showPanel(location.hash.slice(1));
+
+const ROSTER = [['Arush', 'Lead builder'], ['Akash', 'CAD, building and coding'], ['Harrit', 'Building and CAD design'], ['Dovahkin', 'Building'], ['Emre', 'Building and safety'], ['Valeria', 'Coding'], ['Joy', 'Coding'], ['Jimmy', 'CAD design'], ['Nalan', 'Portfolio, safety, CAD and marketing'], ['Yesenia', 'Portfolio, marketing and media']];
+$('roster').innerHTML = ROSTER.map(([n, r]) => `<div><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join('');
+const RAISED = [['Lunch and free dress sales', 1400], ["Dave's Hot Chicken night", 152.91]], SPENT = [['Parts', 1211.05], ['Team uniforms', 671], ['Registration and season fee', 525], ['Field', 225]];
+const money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const maxB = 1400, sum = a => a.reduce((t, r) => t + r[1], 0);
+const rows = (list, cls) => list.map(([t, v]) => `<span class="t">${esc(t)}</span><i class="${cls}" style="width:${(v / maxB * 100).toFixed(1)}%"></i><span class="v">${money(v)}</span>`).join('');
+$('budget').innerHTML = `<div class="bars"><span class="t sum">Raised</span><span></span><span class="v sum">${money(sum(RAISED))}</span>${rows(RAISED, 'in')}</div>
+<div class="bars" style="margin-top:14px"><span class="t sum">Spent</span><span></span><span class="v sum">${money(sum(SPENT))}</span>${rows(SPENT, '')}</div>`;
 
 /* controls */
 const wind = $('wind');
